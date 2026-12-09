@@ -45,7 +45,10 @@ const firebaseConfig = {
 // ADMIN UID
 // ==========================================
 
-const ADMIN_UID = "it9jGJLPI2W0vdWA1RqMH3K0PC23";
+const ADMIN_UID = [
+    "it9jGJLPI2W0vdWA1RqMH3K0PC23",
+    "uBchttCcvcMsf3YQjlYtuLSoU2v1"
+];
 
 
 // ==========================================
