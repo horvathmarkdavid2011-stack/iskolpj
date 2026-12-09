@@ -1,365 +1,179 @@
 
-import {
-    initializeApp
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+const games = [
 
-import {
-    getAuth,
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword,
-    onAuthStateChanged,
-    signOut
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+    {
+        name: "Fortnite",
+        price: "0",
+        image: "kepek/FN.png",
+        category: "Battle Royale",
+        description: "A Fortnite egy ingyenesen játszható Battle Royale játék, amelyben játékosok százai küzdenek egymással. Gyűjts felszereléseket, építs, harcolj, és próbálj te lenni az utolsó túlélő! Fedezd fel a folyamatosan változó világot és játssz barátaiddal.",
+        developer: "Epic Games",
+        publisher: "Epic Games",
+        releaseDate: "2017. július 25.",
+        genre: "Battle Royale / Survival",
+        platform: ["PC", "PlayStation", "Xbox", "Nintendo Switch", "Mobile"],
+        rating: 9.0,
+        buyLink: ""
+    },
 
-// FIREBASE KONFIGURÁCIÓ
-const firebaseConfig = {
-    apiKey: "AIzaSyB5jF30kj2JV3D2JvzvTTnnBE-gPImUg4I",
-    authDomain: "suliproject-3a0ca.firebaseapp.com",
-    projectId: "suliproject-3a0ca",
-    storageBucket: "suliproject-3a0ca.firebasestorage.app",
-    messagingSenderId: "468160903862",
-    appId: "1:468160903862:web:622b6e304ad8c8ded50417",
-    measurementId: "G-L8XRLCQ40S"
-};
+    {
+        name: "Call of Duty: Modern Warfare",
+        price: "23990",
+        image: "kepek/COD.avif",
+        category: "FPS / Action",
+        description: "A Call of Duty: Modern Warfare egy intenzív katonai FPS játék, amely filmszerű történettel és izgalmas többjátékos módokkal vár. Vegyél részt modern hadviselésben, teljesíts küldetéseket és küzdj meg más játékosokkal.",
+        developer: "Infinity Ward",
+        publisher: "Activision",
+        releaseDate: "2019. október 25.",
+        genre: "FPS / Action",
+        platform: ["PC", "PlayStation", "Xbox"],
+        rating: 8.5,
+        buyLink: ""
+    },
 
-// FIREBASE INDÍTÁSA
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+    {
+        name: "Counter-Strike 2",
+        price: "0",
+        image: "kepek/CS2.webp",
+        category: "Tactical FPS",
+        description: "A Counter-Strike 2 egy kompetitív taktikai lövöldözős játék, ahol két csapat, a terroristák és a terrorelhárítók csapnak össze. Dolgozz össze a csapattársaiddal, fejleszd a célzásodat és bizonyíts a rangsorolt mérkőzéseken!",
+        developer: "Valve",
+        publisher: "Valve",
+        releaseDate: "2023. szeptember 27.",
+        genre: "Tactical FPS",
+        platform: ["PC"],
+        rating: 9.0,
+        buyLink: ""
+    },
 
-document.addEventListener("DOMContentLoaded", () => {
+    {
+        name: "Valorant",
+        price: "0",
+        image: "kepek/VALORANT.png",
+        category: "Tactical FPS",
+        description: "A VALORANT egy ingyenes, kompetitív taktikai FPS játék. Válassz az egyedi képességekkel rendelkező ügynökök közül, dolgozz együtt a csapatoddal, és győzd le az ellenfeleket precíz lövésekkel és stratégiával.",
+        developer: "Riot Games",
+        publisher: "Riot Games",
+        releaseDate: "2020. június 2.",
+        genre: "Tactical FPS",
+        platform: ["PC", "PlayStation 5", "Xbox Series X/S"],
+        rating: 9.0,
+        buyLink: ""
+    },
 
-    // HTML ELEMEK
-    const loginBtn = document.getElementById("loginBtn");
-    const profileBtn = document.getElementById("iconsprofieBtn");
-    const userEmail = document.getElementById("userEmail");
-    const logoutBtn = document.getElementById("logoutBtn");
+    {
+        name: "Minecraft",
+        price: "10990",
+        image: "kepek/MC.webp",
+        category: "Sandbox / Survival",
+        description: "A Minecraft egy végtelen lehetőségeket kínáló sandbox játék. Fedezz fel hatalmas világokat, bányássz nyersanyagokat, építs különleges építményeket és próbálj túlélni a veszélyes szörnyek között. Játszhatsz egyedül vagy barátaiddal.",
+        developer: "Mojang Studios",
+        publisher: "Mojang Studios",
+        releaseDate: "2011. november 18.",
+        genre: "Sandbox / Survival",
+        platform: ["PC", "PlayStation", "Xbox", "Nintendo Switch", "Mobile"],
+        rating: 9.5,
+        buyLink: ""
+    },
 
-    // MODÁLIS ABLAK
-    const loginModal = document.createElement("div");
-    loginModal.classList.add("login-modal");
+    {
+        name: "Grand Theft Auto V",
+        price: "5900",
+        image: "kepek/GTA5.png",
+        category: "Open World / Action",
+        description: "A Grand Theft Auto V Los Santos hatalmas, nyitott világába kalauzol el. Kövesd három különböző főszereplő történetét, hajts végre izgalmas küldetéseket, fedezd fel a várost, és próbáld ki a GTA Online többjátékos világát.",
+        developer: "Rockstar North",
+        publisher: "Rockstar Games",
+        releaseDate: "2013. szeptember 17.",
+        genre: "Open World / Action",
+        platform: ["PC", "PlayStation", "Xbox"],
+        rating: 9.5,
+        buyLink: ""
+    },
 
-    loginModal.innerHTML = `
-        <div class="login-box">
+    {
+        name: "Rocket League",
+        price: "0",
+        image: "kepek/RL.png",
+        category: "Sports / Racing",
+        description: "A Rocket League egy különleges játék, amelyben rakétahajtású autókkal focizhatsz. Használj látványos trükköket, hajts végre légi manővereket és szerezz gólokat az ellenfél kapujába. Versenyezz egyedül vagy csapatban!",
+        developer: "Psyonix",
+        publisher: "Psyonix",
+        releaseDate: "2015. július 7.",
+        genre: "Sports / Racing",
+        platform: ["PC", "PlayStation", "Xbox", "Nintendo Switch"],
+        rating: 9.0,
+        buyLink: ""
+    },
 
-            <button class="close-login" type="button">
-                &times;
-            </button>
+    {
+        name: "Apex Legends",
+        price: "0",
+        image: "kepek/APEX.jpg",
+        category: "Battle Royale / FPS",
+        description: "Az Apex Legends egy ingyenes, pörgős Battle Royale játék, ahol különleges képességekkel rendelkező karakterek csapnak össze. Válaszd ki a saját Legendádat, alakíts csapatot, és küzdj meg a győzelemért egy folyamatosan változó arénában.",
+        developer: "Respawn Entertainment",
+        publisher: "Electronic Arts",
+        releaseDate: "2019. február 4.",
+        genre: "Battle Royale / Hero Shooter",
+        platform: ["PC", "PlayStation", "Xbox", "Nintendo Switch"],
+        rating: 9.0,
+        buyLink: ""
+    },
 
-            <h1 id="modalTitle">BEJELENTKEZÉS</h1>
+    {
+        name: "The Sims 4",
+        price: "0",
+        image: "kepek/SIMS4.png",
+        category: "Simulation",
+        description: "A The Sims 4 egy életszimulációs játék, ahol saját karaktereket hozhatsz létre, házakat építhetsz és irányíthatod a virtuális szereplők életét. Alakíts ki kapcsolatokat, építs karriert és teremtsd meg a saját történetedet!",
+        developer: "Maxis",
+        publisher: "Electronic Arts",
+        releaseDate: "2014. szeptember 2.",
+        genre: "Life Simulation",
+        platform: ["PC", "PlayStation", "Xbox"],
+        rating: 8.5,
+        buyLink: ""
+    },
 
-            <form id="loginForm">
+    {
+        name: "PUBG: Battlegrounds",
+        price: "0",
+        image: "kepek/PUBG.png",
+        category: "Battle Royale",
+        description: "A PUBG: Battlegrounds egy izgalmas Battle Royale játék, ahol egy hatalmas pályán kell túlélned a többi játékossal szemben. Gyűjts fegyvereket és felszereléseket, tervezz taktikát, és maradj életben, amíg te nem leszel az utolsó túlélő.",
+        developer: "PUBG Studios",
+        publisher: "KRAFTON",
+        releaseDate: "2017. december 21.",
+        genre: "Battle Royale / Survival",
+        platform: ["PC", "PlayStation", "Xbox"],
+        rating: 8.5,
+        buyLink: ""
+    },
 
-                <input
-                    type="email"
-                    id="username"
-                    placeholder="E-mail cím"
-                    autocomplete="email"
-                    required
-                >
-
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Jelszó"
-                    autocomplete="current-password"
-                    minlength="6"
-                    required
-                >
-
-                <button type="submit" class="submit-login">
-                    BEJELENTKEZÉS
-                </button>
-
-            </form>
-
-            <p id="loginMessage"></p>
-
-            <p class="switch-auth">
-                Még nincs fiókod?
-                <a href="#" id="switchAuth">Regisztráció</a>
-            </p>
-
-        </div>
-    `;
-
-    document.body.appendChild(loginModal);
-
-    const closeBtn = loginModal.querySelector(".close-login");
-    const loginForm = loginModal.querySelector("#loginForm");
-    const message = loginModal.querySelector("#loginMessage");
-    const modalTitle = loginModal.querySelector("#modalTitle");
-    const submitBtn = loginForm.querySelector(".submit-login");
-    const switchAuth = loginModal.querySelector("#switchAuth");
-    const passwordInput = loginModal.querySelector("#password");
-
-    // AKTUÁLIS MÓD
-    let isRegisterMode = false;
-
-    // BEJELENTKEZÉS / REGISZTRÁCIÓ VÁLTÁS
-    function updateAuthMode() {
-
-        message.textContent = "";
-
-        if (isRegisterMode) {
-
-            modalTitle.textContent = "REGISZTRÁCIÓ";
-
-            submitBtn.textContent = "REGISZTRÁCIÓ";
-
-            switchAuth.textContent = "Bejelentkezés";
-
-            switchAuth.parentElement.firstChild.textContent =
-                "Van már fiókod? ";
-
-            passwordInput.autocomplete = "new-password";
-
-        } else {
-
-            modalTitle.textContent = "BEJELENTKEZÉS";
-
-            submitBtn.textContent = "BEJELENTKEZÉS";
-
-            switchAuth.textContent = "Regisztráció";
-
-            switchAuth.parentElement.firstChild.textContent =
-                "Még nincs fiókod? ";
-
-            passwordInput.autocomplete = "current-password";
-
-        }
-
+    {
+        name: "Fall Guys",
+        price: "0",
+        image: "kepek/FALLGUYS.png",
+        category: "Party / Platformer",
+        description: "A Fall Guys egy vidám, többjátékos party játék, ahol színes kis karakterek versenyeznek egymással őrült akadálypályákon. Ugorj, fuss, kerüld el a csapdákat, és próbálj elsőként célba érni, hogy továbbjuss a következő körbe!",
+        developer: "Mediatonic",
+        publisher: "Epic Games",
+        releaseDate: "2020. augusztus 4.",
+        genre: "Party / Platformer",
+        platform: ["PC", "PlayStation", "Xbox", "Nintendo Switch"],
+        rating: 8.5,
+        buyLink: ""
     }
 
-    switchAuth.addEventListener("click", (e) => {
-
-        e.preventDefault();
-
-        isRegisterMode = !isRegisterMode;
-
-        loginForm.reset();
-
-        updateAuthMode();
-
-    });
-
-    // ABLAK MEGNYITÁSA
-    function openLogin() {
-
-        message.textContent = "";
-
-        loginModal.classList.add("active");
-
-    }
-
-    // ABLAK BEZÁRÁSA
-    function closeLogin() {
-
-        loginModal.classList.remove("active");
-
-    }
-
-    loginBtn.addEventListener("click", openLogin);
-
-    profileBtn.addEventListener("click", openLogin);
-
-    closeBtn.addEventListener("click", closeLogin);
-
-    // HÁTTÉRRE KATTINTÁS
-    loginModal.addEventListener("click", (e) => {
-
-        if (e.target === loginModal) {
-            closeLogin();
-        }
-
-    });
-
-    // ESC BILLENTYŰ
-    document.addEventListener("keydown", (e) => {
-
-        if (e.key === "Escape") {
-            closeLogin();
-        }
-
-    });
-
-    // BEJELENTKEZÉS ÉS REGISZTRÁCIÓ
-    loginForm.addEventListener("submit", async (e) => {
-
-        e.preventDefault();
-
-        const email = loginModal.querySelector("#username").value.trim();
-
-        const password = passwordInput.value;
-
-        message.style.color = "#ff4444";
-
-        message.textContent = isRegisterMode
-            ? "Regisztráció folyamatban..."
-            : "Bejelentkezés folyamatban...";
-
-        submitBtn.disabled = true;
-
-        try {
-
-            if (isRegisterMode) {
-
-                // REGISZTRÁCIÓ
-                await createUserWithEmailAndPassword(
-                    auth,
-                    email,
-                    password
-                );
-
-                message.style.color = "#4caf50";
-
-                message.textContent =
-                    "Sikeres regisztráció! Üdvözlünk!";
-
-            } else {
-
-                // BEJELENTKEZÉS
-                await signInWithEmailAndPassword(
-                    auth,
-                    email,
-                    password
-                );
-
-                message.style.color = "#4caf50";
-
-                message.textContent =
-                    "Sikeres bejelentkezés!";
-
-            }
-
-            loginForm.reset();
-
-            setTimeout(() => {
-
-                closeLogin();
-
-                message.textContent = "";
-
-                // Következő megnyitáskor login mód
-                isRegisterMode = false;
-
-                updateAuthMode();
-
-            }, 1200);
-
-        } catch (error) {
-
-            console.error("Firebase hiba:", error);
-
-            message.style.color = "#ff4444";
-
-            switch (error.code) {
-
-                case "auth/invalid-credential":
-                    message.textContent =
-                        "Hibás e-mail cím vagy jelszó!";
-                    break;
-
-                case "auth/user-not-found":
-                    message.textContent =
-                        "Ez a felhasználó nem található!";
-                    break;
-
-                case "auth/wrong-password":
-                    message.textContent =
-                        "Hibás jelszó!";
-                    break;
-
-                case "auth/email-already-in-use":
-                    message.textContent =
-                        "Ezzel az e-mail címmel már létezik fiók!";
-                    break;
-
-                case "auth/weak-password":
-                    message.textContent =
-                        "A jelszónak legalább 6 karakter hosszúnak kell lennie!";
-                    break;
-
-                case "auth/invalid-email":
-                    message.textContent =
-                        "Érvénytelen e-mail cím!";
-                    break;
-
-                case "auth/too-many-requests":
-                    message.textContent =
-                        "Túl sok próbálkozás! Próbáld később!";
-                    break;
-
-                case "auth/network-request-failed":
-                    message.textContent =
-                        "Nincs internetkapcsolat!";
-                    break;
-
-                case "auth/operation-not-allowed":
-                    message.textContent =
-                        "A regisztráció nincs engedélyezve a Firebase-ben!";
-                    break;
-
-                default:
-                    message.textContent =
-                        "Hiba történt a művelet során!";
-            }
-
-        } finally {
-
-            submitBtn.disabled = false;
-
-        }
-
-    });
-
-    // BEJELENTKEZÉSI ÁLLAPOT FIGYELÉSE
-    onAuthStateChanged(auth, (user) => {
-
-        if (user) {
-
-            loginBtn.style.display = "none";
-
-            profileBtn.style.display = "none";
-
-            userEmail.style.display = "inline-block";
-
-            userEmail.textContent = user.email;
-
-            logoutBtn.style.display = "inline-block";
-
-        } else {
-
-            loginBtn.style.display = "inline-block";
-
-            profileBtn.style.display = "flex";
-
-            userEmail.style.display = "none";
-
-            userEmail.textContent = "";
-
-            logoutBtn.style.display = "none";
-
-        }
-
-    });
-
-    // KIJELENTKEZÉS
-    logoutBtn.addEventListener("click", async () => {
-
-        try {
-
-            await signOut(auth);
-
-            closeLogin();
-
-        } catch (error) {
-
-            console.error("Kijelentkezési hiba:", error);
-
-            alert("Nem sikerült kijelentkezni!");
-
-        }
-
-    });
-
-});
+];
+
+
+function slugify(name) {
+    return name
+        .toLocaleLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replaceAll(" ", "-")
+        .replaceAll(":", "");
+}
