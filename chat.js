@@ -144,7 +144,8 @@ function renderMessages(container, messages, ownUid, conversationUid) {
     messages.forEach((msg) => {
 
         const isOwn = msg.senderUid === ownUid;
-        const isAdmin = currentUser?.uid === ADMIN_UID;
+
+        const isAdmin = ADMIN_UID.includes(currentUser?.uid);
 
         const messageDiv = document.createElement("div");
 
@@ -242,7 +243,7 @@ async function deleteMessage(conversationUid, messageId) {
         throw new Error("Nincs bejelentkezett felhasználó!");
     }
 
-    const isAdmin = currentUser.uid === ADMIN_UID;
+    const isAdmin = ADMIN_UID.includes(currentUser.uid);
 
     const messageRef = doc(
         db,
@@ -472,7 +473,7 @@ adminMessageForm.addEventListener("submit", async (e) => {
 
     if (!text || !selectedConversation || !currentUser) return;
 
-    if (currentUser.uid !== ADMIN_UID) return;
+    if (!ADMIN_UID.includes(currentUser.uid)) return;
 
     adminSendBtn.disabled = true;
 
@@ -708,7 +709,7 @@ onAuthStateChanged(auth, async (user) => {
 
     chatStatus.textContent = "";
 
-    if (user.uid === ADMIN_UID) {
+    if (ADMIN_UID.includes(user.uid)) {
 
         // ADMIN FELÜLET
 
